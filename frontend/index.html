@@ -1,0 +1,385 @@
+<!-- 
+  VitiliGO Companion - Single Page Frontend
+  
+  Instructions to Run:
+  1. Make sure the FastAPI backend is running on port 8000:
+     cd VitiliGO && venv/bin/uvicorn main:app --reload --port 8000
+  2. Serve this frontend using Python's built-in HTTP server:
+     cd VitiliGO/frontend && python3 -m http.server 3000
+  3. Open your browser to:
+     http://localhost:3000
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VitiliGO Companion - CV progression tracking, RAG Q&A assistant, and real-time UV risk alerts for vitiligo management.">
+  <title>VitiliGO Companion | Health & Patch Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Login Modal / Overlay -->
+  <div id="login-overlay" class="login-overlay">
+    <div class="card login-card">
+      <div class="login-header">
+        <div class="logo-icon">🌿</div>
+        <h2>Welcome to Vitili<span class="highlight">GO</span></h2>
+        <p class="tagline">Enter your email and name to sign in or register (MVP Session)</p>
+      </div>
+      <form id="login-form" class="vertical-form">
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input type="email" id="login-email" class="input-field" placeholder="e.g. jane.doe@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="login-name">Full Name</label>
+          <input type="text" id="login-name" class="input-field" placeholder="e.g. Jane Doe" required>
+        </div>
+        <div id="login-error" class="login-error hidden"></div>
+        <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block">
+          <span>Sign In / Register</span>
+        </button>
+      </form>
+
+      <div class="quick-login-divider">
+        <span>Or Quick Test Login</span>
+      </div>
+      <div class="quick-login-buttons">
+        <button type="button" class="btn btn-secondary btn-sm" id="quick-jane-btn">Jane Doe (User #1)</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="quick-john-btn">John Smith (User #2)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-icon">🌿</div>
+        <div>
+          <h1>Vitili<span class="highlight">GO</span> Companion</h1>
+          <p class="tagline">Personal Vitiligo Tracking, Risk Monitoring & Clinical RAG Assistant</p>
+        </div>
+      </div>
+
+      <div class="header-right-group">
+        <div class="user-profile-badge hidden" id="user-profile-badge">
+          <span class="user-icon">👤</span>
+          <span id="user-display-name" class="user-name">Not Logged In</span>
+          <button id="logout-btn" class="btn btn-secondary btn-sm" title="Switch User">Switch Session</button>
+        </div>
+        <div class="patient-selector-wrapper">
+          <label for="global-patient-select">Active Patient Profile:</label>
+          <select id="global-patient-select" class="custom-select">
+            <option value="1">Jane Doe (Patient #1)</option>
+            <option value="2" selected>John Smith (Patient #2)</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <!-- Personalized Session Greeting Banner -->
+    <div id="greeting-banner" class="greeting-banner hidden">
+      <span class="greeting-icon">💬</span>
+      <p id="greeting-text" class="greeting-text"></p>
+    </div>
+
+    <!-- Toast Acknowledgment Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Main Dashboard Grid -->
+    <main class="dashboard-grid">
+      
+      <!-- Top Full Width: UV Risk Card -->
+      <section class="card uv-card" id="uv-section">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="icon">☀️</span>
+            <h2>Real-Time UV Risk Alert</h2>
+          </div>
+          <button id="refresh-uv-btn" class="btn btn-secondary btn-sm" title="Refresh Location & UV Data">
+            <span class="refresh-icon">🔄</span> Refresh Location
+          </button>
+        </div>
+        <div class="card-body">
+          <div id="uv-loading" class="loading-spinner-container">
+            <div class="spinner"></div>
+            <span>Fetching geolocation & UV index data...</span>
+          </div>
+
+          <div id="uv-content" class="uv-display-grid hidden">
+            <div class="uv-badge-container">
+              <div class="uv-score-badge" id="uv-score-badge">
+                <span class="uv-val" id="uv-value">--</span>
+                <span class="uv-unit">UVI</span>
+              </div>
+              <div class="uv-status-group">
+                <span class="risk-pill" id="uv-risk-pill">UNKNOWN</span>
+                <p class="uv-coords" id="uv-location-text">Lat: --, Lon: --</p>
+              </div>
+            </div>
+
+            <div id="uv-warning-box" class="warning-alert-box hidden">
+              <div class="alert-icon">⚠️</div>
+              <div class="alert-text" id="uv-warning-text"></div>
+            </div>
+          </div>
+
+          <!-- Fallback Coord Form -->
+          <details class="manual-location-details">
+            <summary>Manual Coordinates Override</summary>
+            <form id="manual-uv-form" class="inline-form">
+              <input type="number" step="any" id="lat-input" placeholder="Latitude (e.g. 18.5679)" required>
+              <input type="number" step="any" id="lon-input" placeholder="Longitude (e.g. 73.9143)" required>
+              <button type="submit" class="btn btn-primary btn-sm">Fetch UV</button>
+            </form>
+          </details>
+        </div>
+      </section>
+
+      <!-- Left Column: Patches & History -->
+      <section class="card patches-card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="icon">🔍</span>
+            <h2>Patient Patches & History</h2>
+          </div>
+          <button id="toggle-add-patch-btn" class="btn btn-secondary btn-sm" title="Log a new patch">
+            <span>+ Add Patch</span>
+          </button>
+        </div>
+        <div class="card-body">
+          <!-- Add Patch Form Drawer/Box -->
+          <div id="add-patch-box" class="patch-form-box hidden">
+            <div class="details-header">
+              <h3>Log New Vitiligo Patch</h3>
+              <button id="close-add-patch-btn" class="close-btn">&times;</button>
+            </div>
+            <form id="add-patch-form" class="vertical-form">
+              <div class="form-group">
+                <label for="patch-location-input">Body Location</label>
+                <input type="text" id="patch-location-input" class="input-field" placeholder="e.g. Left Forearm, Right Knee" required>
+              </div>
+              <div class="form-group">
+                <label for="patch-notes-input">Notes (Optional)</label>
+                <input type="text" id="patch-notes-input" class="input-field" placeholder="e.g. Initial size ~3cm, noticed last month">
+              </div>
+              <div id="add-patch-error" class="login-error hidden"></div>
+              <button type="submit" id="add-patch-submit-btn" class="btn btn-primary btn-sm">
+                <span>Save Patch</span>
+              </button>
+            </form>
+          </div>
+
+          <div id="patches-loading" class="loading-spinner-container">
+            <div class="spinner"></div>
+            <span>Loading patches...</span>
+          </div>
+          <div id="patches-list" class="patches-container"></div>
+
+          <!-- Patch History Details Modal / Drawer -->
+          <div id="patch-details-panel" class="patch-details-box hidden">
+            <div class="details-header">
+              <h3 id="selected-patch-title">Patch Details</h3>
+              <button id="close-details-btn" class="close-btn">&times;</button>
+            </div>
+
+            <div class="details-section">
+              <h4>Active & Past Treatments</h4>
+              <ul id="treatments-list" class="styled-list"></ul>
+            </div>
+
+            <div class="details-section">
+              <h4>Logged Triggers</h4>
+              <ul id="triggers-list" class="styled-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column Top: CV Photo Measurement -->
+      <section class="card measurement-card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="icon">📷</span>
+            <h2>CV Patch Area Measurement</h2>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="measurement-form" class="vertical-form">
+            <div class="form-group">
+              <label for="measure-patch-select">Target Patch:</label>
+              <select id="measure-patch-select" class="custom-select" required>
+                <option value="">Select a patch...</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="measure-file-input">Upload Patch Image:</label>
+              <div class="file-dropzone" id="dropzone">
+                <input type="file" id="measure-file-input" accept="image/*" capture="environment" required>
+                <span class="dropzone-text">Click or drag image file here</span>
+                <span id="file-name-display" class="file-name"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="measure-notes">Notes (Optional):</label>
+              <input type="text" id="measure-notes" class="input-field" placeholder="e.g. Weekly progression photo">
+            </div>
+
+            <button type="submit" id="measure-submit-btn" class="btn btn-primary">
+              <span>Run CV Segmentation</span>
+            </button>
+          </form>
+
+          <div id="measurement-result" class="result-box hidden">
+            <h3>Measurement Result</h3>
+            <div class="result-metric">
+              <span class="metric-val" id="result-area-val">--</span>
+              <span class="metric-unit">relative pixel count</span>
+            </div>
+            <p class="result-note" id="result-note-text"></p>
+            <div id="result-debug-container" class="result-debug-preview hidden">
+              <span class="thumb-img-label debug-label">Segmentation Debug Overlay:</span>
+              <img id="result-debug-img" src="" alt="Debug Overlay" class="result-debug-img" onclick="window.open(this.src, '_blank')">
+            </div>
+            <p class="calibration-tip">💡 <em>Note: Currently calculated in relative pixel area. Calibration via reference object planned for future release.</em></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column Bottom: Patch Progress Summary Card -->
+      <section class="card progress-card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="icon">📈</span>
+            <h2>Patch Progression Summary</h2>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="form-group">
+            <label for="progress-patch-select">Select Patch to Analyze:</label>
+            <select id="progress-patch-select" class="custom-select">
+              <option value="">Select a patch...</option>
+            </select>
+          </div>
+
+          <div id="progress-loading" class="loading-spinner-container hidden">
+            <div class="spinner"></div>
+            <span>Analyzing progression trend...</span>
+          </div>
+
+          <div id="progress-display" class="progress-display-box hidden">
+            <div class="progress-status-badge">
+              <span id="progress-status-pill" class="risk-pill risk-low">STABLE</span>
+              <span id="progress-measurement-count" class="metric-unit">0 measurements</span>
+            </div>
+            <p id="progress-summary-text" class="progress-text">Select a patch to view plain-language progression summary.</p>
+            <div id="progress-measurements-history" class="measurements-history-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Personal Journal & Emotional Support Section (Full Width) -->
+      <section class="card journal-card span-full">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="icon">📔</span>
+            <h2>Personal Journal & Encouragement Space</h2>
+          </div>
+          <span class="badge-grounded">Private Log & Mood Trend</span>
+        </div>
+        <div class="card-body journal-body-grid">
+          <!-- Left: New Entry Form -->
+          <div class="journal-form-container">
+            <form id="journal-form" class="vertical-form">
+              <div class="form-group">
+                <label for="journal-text-input">Daily Reflection / Journal Note:</label>
+                <textarea id="journal-text-input" class="input-field journal-textarea" rows="3" placeholder="How are you feeling today? Log notes on your journey, skin feelings, or personal thoughts..." required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Mood / Well-Being Score (1 = Low, 5 = Great):</label>
+                <div class="mood-selector" id="mood-selector">
+                  <label class="mood-option"><input type="radio" name="mood_score" value="1"> <span>1 😔</span></label>
+                  <label class="mood-option"><input type="radio" name="mood_score" value="2"> <span>2 😕</span></label>
+                  <label class="mood-option"><input type="radio" name="mood_score" value="3" checked> <span>3 😐</span></label>
+                  <label class="mood-option"><input type="radio" name="mood_score" value="4"> <span>4 🙂</span></label>
+                  <label class="mood-option"><input type="radio" name="mood_score" value="5"> <span>5 😊</span></label>
+                </div>
+              </div>
+
+              <button type="submit" id="journal-submit-btn" class="btn btn-primary btn-sm">
+                <span>Log Journal Entry</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Motivational Quote Banner & Recent Entries -->
+          <div class="journal-trend-container">
+            <div class="journal-trend-header">
+              <h3>Reflection & Encouragement</h3>
+            </div>
+            
+            <div id="journal-quote-box" class="journal-quote-box hidden">
+              <span class="quote-icon">✨</span>
+              <p id="journal-quote-text" class="quote-text"></p>
+            </div>
+
+            <div id="journal-loading" class="loading-spinner-container hidden">
+              <div class="spinner"></div>
+              <span>Loading journal entries...</span>
+            </div>
+
+            <div id="journal-entries-list" class="journal-entries-list">
+              <p class="text-muted">No journal entries logged yet.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Full Width: Vitiligo Companion Chat -->
+      <section class="card rag-card span-full">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="icon">🌿</span>
+            <h2>Vitiligo Companion</h2>
+          </div>
+          <span class="badge-grounded">Evidence-Based Knowledge</span>
+        </div>
+        <div class="card-body chat-card-body">
+          <div class="chat-messages-container" id="chat-messages">
+            <div class="chat-bubble bot-bubble">
+              <div class="bubble-header">Vitiligo Companion</div>
+              <div class="bubble-content">
+                Hello! I am your Vitiligo Companion. I'm here to support you on your journey—whether you have questions about vitiligo, want to discuss treatments, or just need to talk. How are you doing today?
+              </div>
+            </div>
+          </div>
+
+          <form id="chat-form" class="chat-input-row">
+            <input type="text" id="chat-input" class="input-field chat-field" placeholder="Ask me anything — about vitiligo, triggers, treatments, or how you're feeling today..." required autocomplete="off">
+            <button type="submit" id="chat-send-btn" class="btn btn-accent">
+              <span>Ask</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>VitiliGO Companion MVP &bull; Single-user Personal Tracking &bull; Information only — Not for direct medical diagnosis.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

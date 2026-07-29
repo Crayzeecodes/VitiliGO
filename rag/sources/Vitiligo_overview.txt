@@ -1,0 +1,30 @@
+Vitiligo Overview and Treatment Approaches
+
+What Vitiligo Is
+Vitiligo is a chronic skin condition characterized by the loss of melanocytes, the cells responsible for producing melanin (skin pigment). This results in smooth, well-defined white or lighter patches that can appear on any part of the body, though they are often more noticeable on the face, hands, feet, and areas around body openings (eyes, mouth, genitals). Patches can be a single small area or, in more extensive cases, cover larger portions of the body.
+
+Vitiligo is classified into subtypes based on distribution: segmental vitiligo (typically affects one side of the body, often appears earlier and tends to stabilize sooner) and non-segmental vitiligo (the more common form, generally symmetric, can continue to develop new patches over time, and is more strongly associated with other autoimmune conditions).
+
+Vitiligo is not contagious. It cannot spread through touch, shared clothing, utensils, swimming pools, or any form of physical contact. It is understood to be primarily an autoimmune process, where the immune system mistakenly targets and destroys melanocytes, though genetic predisposition, oxidative stress, and neural factors are also thought to play a role.
+
+Treatment Approaches
+
+Topical corticosteroids are often a first-line treatment for localized vitiligo, particularly on the body (as opposed to the face, where longer-term steroid use is used more cautiously due to skin thinning risk). They work by reducing the immune activity attacking melanocytes in the treated area. Visible results, when they occur, typically take at least a few months of consistent use.
+
+Topical calcineurin inhibitors, such as tacrolimus or pimecrolimus, are another immune-modulating option, often preferred for sensitive areas like the face and eyelids because they do not cause skin thinning the way long-term steroid use can.
+
+Phototherapy, particularly narrowband UVB (NB-UVB), is one of the most established treatments for more widespread vitiligo. It involves controlled, regular exposure to a specific UVB wavelength under medical supervision, which can stimulate repigmentation over a period of months. It requires a significant time commitment (often multiple sessions per week) and consistent adherence tends to correlate with better outcomes.
+
+Surgical options, including various forms of melanocyte transplantation, may be considered for patients with stable, localized patches (i.e., patches that have not changed in appearance for an extended period) who have not responded adequately to other treatments.
+
+Newer topical JAK inhibitor treatments have also been studied and, in some regions, approved for vitiligo, representing a more targeted approach to modulating the immune response involved in the condition. Availability and appropriateness vary by region and individual case, and this is a rapidly evolving area of treatment research.
+
+Treatment Realities Worth Knowing
+
+Response to any vitiligo treatment varies considerably between individuals, and even between different patches on the same person. Areas with more hair follicles (since follicles can be a source of melanocyte regeneration) often respond better to treatment than areas with fewer follicles, such as the hands and feet, lips, and other extremity regions — these areas are generally considered harder to treat.
+
+Consistency matters more than intensity for most treatments; irregular use of prescribed topical treatments or phototherapy tends to produce poorer results than steady, sustained use, even if the sustained approach feels slower.
+
+It is common, and not a sign of treatment failure, for visible improvement to take three to six months or longer to become noticeable. Setting expectations around this timeline can help avoid discouragement early in a treatment course.
+For Further Reading
+For authoritative, regularly updated information on vitiligo, consult: the American Academy of Dermatology (aad.org), the World Health Organization, the National Health Service UK (nhs.uk), and VR Foundation / Global Vitiligo Foundation, or speak directly with a board-certified dermatologist.

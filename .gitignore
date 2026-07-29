@@ -1,0 +1,21 @@
+# Virtual Environment
+venv/
+__pycache__/
+*.pyc
+
+# Environment & Keys
+.env
+
+# Database & Vector DB
+db/vitiligo.db
+rag/chroma_db/
+
+# Uploaded patch photos (contains real test images)
+uploads/
+
+# OS files
+.DS_Store
+
+# IDE/tooling
+.vscode/
+*.log

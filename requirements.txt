@@ -1,0 +1,13 @@
+fastapi>=0.100.0
+uvicorn[standard]>=0.22.0
+pydantic>=2.0
+sqlalchemy>=2.0.0
+opencv-python-headless
+torch
+torchvision
+pillow
+sentence-transformers
+chromadb
+google-genai
+python-dotenv
+requests
