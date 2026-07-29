@@ -42,45 +42,45 @@ Vitiligo patients face three compounding challenges that most tools don't addres
 - A free [OpenWeatherMap API key](https://openweathermap.org/api) *(optional, used as fallback for UV data)*
 
 ### 1. Clone and set up the environment
-\`\`\`bash
+```bash
 git clone https://github.com/Crayzeecodes/VitiliGO.git
 cd VitiliGO
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
-\`\`\`
+```
 
 ### 2. Configure environment variables
-\`\`\`bash
+```bash
 cp .env.example .env
-\`\`\`
-Then edit \`.env\` and add your real API keys:
-\`\`\`
+```
+Then edit `.env` and add your real API keys:
+```
 GEMINI_API_KEY=your_actual_key_here
 OPENWEATHER_API_KEY=your_actual_key_here
-\`\`\`
+```
 
 ### 3. Initialize the database
-\`\`\`bash
+```bash
 python3 db/init_db.py
 python3 db/seed_data.py
-\`\`\`
+```
 
 ### 4. Start the backend
-\`\`\`bash
+```bash
 venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000 --reload
-\`\`\`
-API docs available at \`http://127.0.0.1:8000/docs\`
+```
+API docs available at `http://127.0.0.1:8000/docs`
 
 ### 5. Start the frontend (in a separate terminal)
-\`\`\`bash
+```bash
 cd frontend
 python3 -m http.server 3000
-\`\`\`
-Open \`http://localhost:3000\` in your browser.
+```
+Open `http://localhost:3000` in your browser.
 
 ## Running Tests
-\`\`\`bash
+```bash
 cd api
 ../venv/bin/python3 test_auth_isolation.py
 ../venv/bin/python3 test_add_patch.py
@@ -88,17 +88,17 @@ cd api
 ../venv/bin/python3 test_photo_persistence.py
 ../venv/bin/python3 test_repeat_login.py
 ../venv/bin/python3 test_companion_persona.py
-\`\`\`
+```
 
 ## Project Structure
-\`\`\`
+```
 /db      -> schema, DB access layer, seed data
 /cv      -> patch segmentation + area tracking
 /rag     -> ingestion, embeddings, retrieval, generation
 /api     -> FastAPI routes
 /uv      -> UV index lookup + risk classification
 /frontend -> HTML/CSS/JS client
-\`\`\`
+```
 
 ## Disclaimer
 
