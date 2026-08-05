@@ -1,6 +1,6 @@
 # VitiliGO Companion 🌿
 
-A personal health companion web app for vitiligo tracking — built for a real user, combining computer vision progression tracking, a grounded RAG assistant, UV risk alerts, and mood/motivation support, with a multi-user architecture designed to scale beyond a single household.
+A personal health companion web app for vitiligo tracking — built for a real user, combining computer vision progression tracking, a grounded RAG assistant, UV risk alerts, and motivation support, with a multi-user architecture designed to scale beyond a single household.
 
 ## Why This Project
 
