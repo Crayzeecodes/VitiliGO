@@ -103,3 +103,5 @@ cd api
 ## Disclaimer
 
 This project was built as a personal/educational tool and resume project. Medical/dermatological content used to ground the RAG assistant was written from general medical knowledge for demonstration purposes — it is **not** a substitute for professional medical advice, and has not been clinically reviewed. Before relying on this for real health decisions, consult a licensed dermatologist.
+
+## Made By Zeeshan Khan
